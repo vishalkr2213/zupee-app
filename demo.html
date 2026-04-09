@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Katha - AI Collaborative Storytelling</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'katha-saffron': '#FF9933',
+                        'katha-teal': '#2C5F2D',
+                        'katha-sand': '#F4E4C1',
+                        'katha-dark': '#1A1A1A',
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'shimmer': 'shimmer 2s linear infinite',
+                    },
+                    keyframes: {
+                        shimmer: {
+                            '0%': { transform: 'translateX(-100%)' },
+                            '100%': { transform: 'translateX(100%)' },
+                        }
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap');
+        
+        .btn-primary {
+            @apply bg-katha-saffron text-white px-6 py-3 rounded-full font-semibold hover:bg-opacity-90 transition-all duration-200 shadow-lg;
+        }
+        
+        .btn-secondary {
+            @apply bg-katha-teal text-white px-6 py-3 rounded-full font-semibold hover:bg-opacity-90 transition-all duration-200 shadow-lg;
+        }
+        
+        .card {
+            @apply bg-white rounded-2xl shadow-xl p-6 border border-katha-sand/20;
+        }
+        
+        .audio-card {
+            @apply bg-white rounded-2xl shadow-lg overflow-hidden border border-katha-sand/20 hover:shadow-xl transition-shadow duration-300;
+        }
+        
+        body {
+            @apply bg-katha-sand text-katha-dark font-sans;
+        }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <!-- Language Selection Screen -->
+        <div id="languageScreen" class="min-h-screen bg-gradient-to-br from-katha-saffron/20 to-katha-teal/20 flex items-center justify-center p-4">
+            <div class="max-w-4xl w-full">
+                <div class="text-center mb-12">
+                    <h1 class="text-5xl font-bold text-katha-teal mb-4" style="font-family: 'Noto Sans Devanagari', sans-serif;">
+                        Katha
+                    </h1>
+                    <p class="text-xl text-gray-600 mb-2">
+                        AI Collaborative Storytelling
+                    </p>
+                    <p class="text-gray-500">
+                        Choose your language to begin telling stories together
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <button onclick="selectLanguage('hi')" class="card hover:scale-105 transition-all duration-300 cursor-pointer group">
+                        <div class="text-center">
+                            <div class="text-3xl mb-2 group-hover:text-katha-saffron transition-colors">
+                                Hindi
+                            </div>
+                            <div class="text-sm font-medium text-gray-700">
+                                Hindi
+                            </div>
+                        </div>
+                    </button>
+                    <button onclick="selectLanguage('bn')" class="card hover:scale-105 transition-all duration-300 cursor-pointer group">
+                        <div class="text-center">
+                            <div class="text-3xl mb-2 group-hover:text-katha-saffron transition-colors">
+                                Bengali
+                            </div>
+                            <div class="text-sm font-medium text-gray-700">
+                                Bengali
+                            </div>
+                        </div>
+                    </button>
+                    <button onclick="selectLanguage('ta')" class="card hover:scale-105 transition-all duration-300 cursor-pointer group">
+                        <div class="text-center">
+                            <div class="text-3xl mb-2 group-hover:text-katha-saffron transition-colors">
+                                Tamil
+                            </div>
+                            <div class="text-sm font-medium text-gray-700">
+                                Tamil
+                            </div>
+                        </div>
+                    </button>
+                    <button onclick="selectLanguage('te')" class="card hover:scale-105 transition-all duration-300 cursor-pointer group">
+                        <div class="text-center">
+                            <div class="text-3xl mb-2 group-hover:text-katha-saffron transition-colors">
+                                Telugu
+                            </div>
+                            <div class="text-sm font-medium text-gray-700">
+                                Telugu
+                            </div>
+                        </div>
+                    </button>
+                    <button onclick="selectLanguage('mr')" class="card hover:scale-105 transition-all duration-300 cursor-pointer group">
+                        <div class="text-center">
+                            <div class="text-3xl mb-2 group-hover:text-katha-saffron transition-colors">
+                                Marathi
+                            </div>
+                            <div class="text-sm font-medium text-gray-700">
+                                Marathi
+                            </div>
+                        </div>
+                    </button>
+                    <button onclick="selectLanguage('gu')" class="card hover:scale-105 transition-all duration-300 cursor-pointer group">
+                        <div class="text-center">
+                            <div class="text-3xl mb-2 group-hover:text-katha-saffron transition-colors">
+                                Gujarati
+                            </div>
+                            <div class="text-sm font-medium text-gray-700">
+                                Gujarati
+                            </div>
+                        </div>
+                    </button>
+                    <button onclick="selectLanguage('kn')" class="card hover:scale-105 transition-all duration-300 cursor-pointer group">
+                        <div class="text-center">
+                            <div class="text-3xl mb-2 group-hover:text-katha-saffron transition-colors">
+                                Kannada
+                            </div>
+                            <div class="text-sm font-medium text-gray-700">
+                                Kannada
+                            </div>
+                        </div>
+                    </button>
+                    <button onclick="selectLanguage('ml')" class="card hover:scale-105 transition-all duration-300 cursor-pointer group">
+                        <div class="text-center">
+                            <div class="text-3xl mb-2 group-hover:text-katha-saffron transition-colors">
+                                Malayalam
+                            </div>
+                            <div class="text-sm font-medium text-gray-700">
+                                Malayalam
+                            </div>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Story Feed Screen -->
+        <div id="storyFeed" class="min-h-screen bg-katha-sand hidden">
+            <div class="bg-white shadow-sm sticky top-0 z-10">
+                <div class="max-w-6xl mx-auto px-4 py-4">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h1 class="text-2xl font-bold text-katha-teal" style="font-family: 'Noto Sans Devanagari', sans-serif;">Katha</h1>
+                            <p class="text-sm text-gray-500">Collaborative Stories</p>
+                        </div>
+                        <button onclick="startRecording()" class="btn-primary flex items-center space-x-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                            </svg>
+                            <span>New Story</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="max-w-6xl mx-auto px-4 py-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="storiesGrid">
+                    <!-- Stories will be populated here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Recording Flow Screen -->
+        <div id="recordingFlow" class="min-h-screen bg-katha-sand hidden">
+            <div class="bg-white shadow-sm">
+                <div class="max-w-4xl mx-auto px-4 py-4">
+                    <div class="flex items-center justify-between">
+                        <button onclick="backToFeed()" class="text-gray-500 hover:text-gray-700">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                            </svg>
+                        </button>
+                        
+                        <div class="flex items-center space-x-2">
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 rounded-full bg-katha-saffron text-white flex items-center justify-center text-sm font-medium">1</div>
+                            </div>
+                            <div class="w-8 h-1 bg-gray-200"></div>
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 rounded-full bg-gray-200 text-gray-500 flex items-center justify-center text-sm font-medium">2</div>
+                            </div>
+                            <div class="w-8 h-1 bg-gray-200"></div>
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 rounded-full bg-gray-200 text-gray-500 flex items-center justify-center text-sm font-medium">3</div>
+                            </div>
+                            <div class="w-8 h-1 bg-gray-200"></div>
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 rounded-full bg-gray-200 text-gray-500 flex items-center justify-center text-sm font-medium">4</div>
+                            </div>
+                            <div class="w-8 h-1 bg-gray-200"></div>
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 rounded-full bg-gray-200 text-gray-500 flex items-center justify-center text-sm font-medium">5</div>
+                            </div>
+                        </div>
+
+                        <div class="w-6"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="max-w-4xl mx-auto px-4 py-8">
+                <div id="recordingStep" class="text-center">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-4">
+                        Record Your Story
+                    </h2>
+                    <p class="text-gray-600 mb-8">
+                        Share your voice and let the story begin (15-60 seconds)
+                    </p>
+                    
+                    <div class="max-w-md mx-auto">
+                        <div class="mb-8">
+                            <div class="text-4xl font-mono text-katha-teal" id="timer">0:00</div>
+                            <p class="text-sm text-gray-500 mt-1" id="recordingStatus">Ready to record</p>
+                        </div>
+
+                        <div class="flex justify-center mb-8">
+                            <button onclick="toggleRecording()" id="recordButton" class="relative w-24 h-24 rounded-full bg-katha-saffron hover:bg-katha-saffron/90 transition-all duration-300">
+                                <svg class="w-10 h-10 text-white mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"></path>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <div id="audioPreview" class="hidden">
+                            <audio controls class="w-full mb-4" id="audioPlayer"></audio>
+                            <button onclick="nextStep()" class="btn-primary">
+                                Continue to AI Magic
+                                <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let selectedLanguage = null;
+        let isRecording = false;
+        let mediaRecorder = null;
+        let audioChunks = [];
+        let recordingTimer = null;
+        let recordingTime = 0;
+
+        const mockStories = [
+            {
+                id: '1',
+                title: 'The Missing Chai Wallah',
+                coverImage: 'https://picsum.photos/seed/chai/400/300.jpg',
+                contributors: 12,
+                likes: 45,
+                language: 'hi',
+                duration: '2:30',
+                excerpt: 'Every morning at 6 AM, Ramesh would set up his chai stall on the corner of Colaba Causeway...'
+            },
+            {
+                id: '2',
+                title: 'Bengal\'s Mystery',
+                coverImage: 'https://picsum.photos/seed/bengal/400/300.jpg',
+                contributors: 8,
+                likes: 32,
+                language: 'bn',
+                duration: '1:45',
+                excerpt: 'The monsoon rains came early this year, bringing with them secrets from the Ganges...'
+            },
+            {
+                id: '3',
+                title: 'Mumbai Dreams',
+                coverImage: 'https://picsum.photos/seed/mumbai/400/300.jpg',
+                contributors: 15,
+                likes: 67,
+                language: 'mr',
+                duration: '3:15',
+                excerpt: 'In the bustling streets of Mumbai, where dreams are made and broken every day...'
+            },
+            {
+                id: '4',
+                title: 'The Kerala Backwaters',
+                coverImage: 'https://picsum.photos/seed/kerala/400/300.jpg',
+                contributors: 6,
+                likes: 28,
+                language: 'ml',
+                duration: '2:00',
+                excerpt: 'The houseboat glided silently through the backwaters, carrying stories from generation to generation...'
+            }
+        ];
+
+        function selectLanguage(lang) {
+            selectedLanguage = lang;
+            showStoryFeed();
+        }
+
+        function showStoryFeed() {
+            document.getElementById('languageScreen').classList.add('hidden');
+            document.getElementById('storyFeed').classList.remove('hidden');
+            populateStories();
+        }
+
+        function populateStories() {
+            const grid = document.getElementById('storiesGrid');
+            grid.innerHTML = mockStories.map(story => `
+                <div class="audio-card">
+                    <div class="relative h-48 bg-gradient-to-br from-katha-saffron/20 to-katha-teal/20">
+                        <img src="${story.coverImage}" alt="${story.title}" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-black/20 flex items-center justify-center">
+                            <button class="bg-white/90 backdrop-blur-sm rounded-full p-4 hover:bg-white transition-all duration-200 hover:scale-110 shadow-lg">
+                                <svg class="w-8 h-8 text-katha-teal" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M8 5v14l11-7z"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="absolute bottom-2 right-2 bg-black/60 text-white text-xs px-2 py-1 rounded-full">
+                            ${story.duration}
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg text-gray-800 mb-2">${story.title}</h3>
+                        <p class="text-gray-600 text-sm mb-4 line-clamp-2">${story.excerpt}</p>
+                        <div class="flex items-center justify-between text-sm text-gray-500 mb-4">
+                            <div class="flex items-center space-x-4">
+                                <span class="flex items-center space-x-1">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"></path>
+                                    </svg>
+                                    <span>${story.contributors} voices</span>
+                                </span>
+                                <span class="flex items-center space-x-1">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                                    </svg>
+                                    <span>${story.likes}</span>
+                                </span>
+                            </div>
+                            <span class="text-xs bg-katha-saffron/20 text-katha-saffron px-2 py-1 rounded-full">
+                                ${story.language.toUpperCase()}
+                            </span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex space-x-2">
+                                <button class="p-2 bg-gray-100 text-gray-500 rounded-full hover:bg-gray-200 transition-colors">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                                    </svg>
+                                </button>
+                                <button class="p-2 bg-gray-100 text-gray-500 rounded-full hover:bg-gray-200 transition-colors">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+                                    </svg>
+                                </button>
+                                <button class="p-2 bg-gray-100 text-gray-500 rounded-full hover:bg-gray-200 transition-colors">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m9.032 4.026a9.001 9.001 0 01-7.432 0m9.032-4.026A9.001 9.001 0 0112 3c-4.474 0-8.268 3.12-9.032 7.326m0 0A9.001 9.001 0 0012 21c4.474 0 8.268-3.12 9.032-7.326"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                            <button class="text-katha-saffron font-medium text-sm hover:underline">
+                                Continue Story
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function startRecording() {
+            document.getElementById('storyFeed').classList.add('hidden');
+            document.getElementById('recordingFlow').classList.remove('hidden');
+        }
+
+        function backToFeed() {
+            document.getElementById('recordingFlow').classList.add('hidden');
+            document.getElementById('storyFeed').classList.remove('hidden');
+        }
+
+        async function toggleRecording() {
+            if (!isRecording) {
+                await startRecordingSession();
+            } else {
+                stopRecordingSession();
+            }
+        }
+
+        async function startRecordingSession() {
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                mediaRecorder = new MediaRecorder(stream);
+                audioChunks = [];
+
+                mediaRecorder.ondataavailable = (event) => {
+                    audioChunks.push(event.data);
+                };
+
+                mediaRecorder.onstop = () => {
+                    const audioBlob = new Blob(audioChunks, { type: 'audio/wav' });
+                    const audioUrl = URL.createObjectURL(audioBlob);
+                    const audioPlayer = document.getElementById('audioPlayer');
+                    audioPlayer.src = audioUrl;
+                    document.getElementById('audioPreview').classList.remove('hidden');
+                    
+                    stream.getTracks().forEach(track => track.stop());
+                };
+
+                mediaRecorder.start();
+                isRecording = true;
+                recordingTime = 0;
+                
+                document.getElementById('recordingStatus').textContent = 'Recording...';
+                document.getElementById('recordButton').classList.add('bg-red-500', 'animate-pulse');
+                document.getElementById('recordButton').classList.remove('bg-katha-saffron');
+                
+                recordingTimer = setInterval(() => {
+                    recordingTime++;
+                    const minutes = Math.floor(recordingTime / 60);
+                    const seconds = recordingTime % 60;
+                    document.getElementById('timer').textContent = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+                }, 1000);
+            } catch (error) {
+                console.error('Error accessing microphone:', error);
+                alert('Please allow microphone access to record your story');
+            }
+        }
+
+        function stopRecordingSession() {
+            if (mediaRecorder && isRecording) {
+                mediaRecorder.stop();
+                isRecording = false;
+                
+                if (recordingTimer) {
+                    clearInterval(recordingTimer);
+                }
+                
+                document.getElementById('recordingStatus').textContent = 'Recording stopped';
+                document.getElementById('recordButton').classList.remove('bg-red-500', 'animate-pulse');
+                document.getElementById('recordButton').classList.add('bg-katha-saffron');
+            }
+        }
+
+        function nextStep() {
+            alert('This would continue to AI processing step. For the demo, this shows the recording works!');
+        }
+    </script>
+</body>
+</html>
